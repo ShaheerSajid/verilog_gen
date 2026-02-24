@@ -10,11 +10,11 @@ class VerilogConfig:
     Attributes
     ----------
     timescale:
-        Verilog ``\`timescale`` directive string (e.g. ``"1ns/1ps"``).
+        Verilog timescale directive string (e.g. ``"1ns/1ps"``).
     functional_define:
         Name of the preprocessor macro used to gate out the ``specify`` block.
-        Compile with ``+define+<functional_define>`` to get a pure functional
-        simulation without timing checks.
+        Compile with ``+define+<functional_define>`` (e.g. ``+define+FUNCTIONAL``)
+        to get a pure functional simulation without timing checks.
     representative:
         How to collapse a 2-D Liberty LUT into a single scalar for the
         ``specparam`` values.  ``"max"`` → worst-case, ``"min"`` → best-case,

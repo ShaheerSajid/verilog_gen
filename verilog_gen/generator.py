@@ -1,8 +1,8 @@
 """Verilog behavioral model generator for synchronous single-port SRAMs.
 
 Generates a synthesisable / simulation-ready Verilog model.  When *timing*
-data is supplied the model includes a ``specify`` block (guarded by
-``\`ifdef FUNCTIONAL``) with:
+data is supplied the model includes a ``specify`` block (guarded by an
+``ifdef FUNCTIONAL`` preprocessor directive) with:
 
 * CLK-to-Q propagation delays  (``(posedge CLK *> Q) = ...``)
 * Per-pin ``$setuphold`` checks for CS, WRITE, addr[i], din[i]
@@ -42,11 +42,15 @@ def generate_verilog(
         Width of the data bus (bits per word).
     timing:
         If provided, a ``specify`` block with real timing values is embedded,
-        guarded by ``\`ifdef FUNCTIONAL / \`else / \`endif``.
+        guarded by an ``ifdef FUNCTIONAL`` preprocessor directive.
+        If ``None``, only the functional ``always`` block is emitted.
+    timing:
+        If provided, a ``specify`` block with real timing values is embedded,
+        guarded by an ``ifdef FUNCTIONAL`` preprocessor directive.
         If ``None``, only the functional ``always`` block is emitted.
     cfg:
         Generator configuration.  Defaults to :class:`VerilogConfig`.
-    """
+    """  # noqa: D301
     if cfg is None:
         cfg = VerilogConfig()
 
